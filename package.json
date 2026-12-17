@@ -1,0 +1,65 @@
+{
+  "name": "agh-agents",
+  "version": "0.4.29",
+  "description": "智能体小队：在 AGH 中维护可复用的小队与成员定义，并以真实 AGH 会话运行成员或整队 Lead，记录运行历史。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "client",
+    "locale",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "id": "ext:agh-agents/main",
+        "inject": [
+          "tools",
+          "skills",
+          "services"
+        ],
+        "capabilities": {
+          "ui": true
+        },
+        "metadata": {
+          "displayName": "智能体小队",
+          "summary": "维护小队定义，并启动真实的成员与 Lead 会话。",
+          "description": "智能体小队：在 AGH 中维护可复用的小队与成员定义（智能体预设、权限、模型锁定、推理强度、成员简报），以真实 AGH 会话运行成员或整队 Lead，并记录运行历史。",
+          "locales": {
+            "en": {
+              "displayName": "Agent squads",
+              "summary": "Maintain squad definitions and launch real member and Lead sessions.",
+              "description": "Agent squads: keep reusable squad and member definitions (agent preset, permission, model pin, reasoning effort, member brief), launch real AGH sessions for a member or a squad Lead, and record run history."
+            },
+            "zh-CN": {
+              "displayName": "智能体小队",
+              "summary": "维护小队定义，并启动真实的成员与 Lead 会话。",
+              "description": "智能体小队：在 AGH 中维护可复用的小队与成员定义（智能体预设、权限、模型锁定、推理强度、成员简报），以真实 AGH 会话运行成员或整队 Lead，并记录运行历史。"
+            }
+          }
+        }
+      }
+    ],
+    "clientDescriptors": [
+      {
+        "rowId": "ext:agh-agents/main",
+        "path": "./client/agnes.client.json"
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills",
+      "ui"
+    ]
+  }
+}

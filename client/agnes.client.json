@@ -1,0 +1,9 @@
+{
+  "client": {
+    "id": "squads-panel",
+    "entry": "./index.js",
+    "lifetime": "profile",
+    "homeEntries": [{ "id": "squads-panel", "placement": "secondary" }],
+    "services": ["agh.squads.panel"]
+  }
+}
